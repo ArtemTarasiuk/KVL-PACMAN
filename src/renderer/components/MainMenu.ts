@@ -7,12 +7,12 @@ export class MainMenu implements IScreen {
   mount(root: HTMLElement, ctx: AppContext): void {
     // Developer-only entry; omitted entirely from a normal production build.
     const diagnosticsButton = isDiagnosticsEnabled()
-      ? '<button class="btn btn-ghost" data-action="diagnostics">Diagnostics (dev)</button>'
+      ? '<button class="btn btn-ghost" data-action="diagnostics">Diagnose (dev)</button>'
       : ''
 
     // Quit only makes sense on Electron; hidden in the browser/PWA build.
     const quitButton = ctx.platform.canQuit()
-      ? '<button class="btn btn-ghost" data-action="quit">Quit</button>'
+      ? '<button class="btn btn-ghost" data-action="quit">Beenden</button>'
       : ''
 
     const el = document.createElement('div')
@@ -23,18 +23,18 @@ export class MainMenu implements IScreen {
         <span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
       <div class="brand menu-brand">
-        <img class="brand-logo" src="${logoUrl}" alt="KVL Arcade logo" />
-        <h1 class="brand-title">KVL Arcade</h1>
-        <p class="brand-subtitle">Internal Company Challenge</p>
+        <img class="brand-logo" src="${logoUrl}" alt="KVL Group Arcade Logo" />
+        <h1 class="brand-title">KVL Group Arcade</h1>
+        <p class="brand-subtitle">Interne Unternehmens-Challenge</p>
       </div>
-      <nav class="menu-actions" aria-label="Main menu">
-        <button class="btn btn-primary" data-action="start">Start Challenge</button>
-        <button class="btn" data-action="leaderboard">Leaderboard</button>
-        <button class="btn" data-action="settings">Settings</button>
+      <nav class="menu-actions" aria-label="Hauptmenü">
+        <button class="btn btn-primary" data-action="start">Challenge starten</button>
+        <button class="btn" data-action="leaderboard">Bestenliste</button>
+        <button class="btn" data-action="settings">Einstellungen</button>
         ${diagnosticsButton}
         ${quitButton}
       </nav>
-      <footer class="app-footer">KVL Projektmanagement Berlin GmbH</footer>
+      <footer class="app-footer">KVL Group</footer>
     `
 
     const go = (screen: 'name-entry' | 'leaderboard' | 'settings' | 'diagnostics') => {
