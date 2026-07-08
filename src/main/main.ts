@@ -27,7 +27,7 @@ function createWindow(): void {
     minHeight: 660,
     show: false,
     backgroundColor: '#0d1117',
-    title: 'KVL Arcade',
+    title: 'KVL Group Arcade',
     autoHideMenuBar: true,
     webPreferences: {
       // Load the isolated bridge; renderer never touches Node directly.

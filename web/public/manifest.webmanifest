@@ -1,7 +1,7 @@
 {
-  "name": "KVL Arcade",
-  "short_name": "KVL Arcade",
-  "description": "KVL Arcade — Internal Company Challenge",
+  "name": "KVL Group Arcade",
+  "short_name": "KVL Group Arcade",
+  "description": "KVL Group Arcade — Interne Unternehmens-Challenge",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",

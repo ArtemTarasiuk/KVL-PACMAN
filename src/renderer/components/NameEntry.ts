@@ -10,23 +10,23 @@ export class NameEntry implements IScreen {
     el.className = 'screen'
     el.innerHTML = `
       <div class="brand">
-        <h1 class="brand-title brand-title--sm">Who's playing?</h1>
-        <p class="brand-subtitle">Enter your name</p>
+        <h1 class="brand-title brand-title--sm">Wer spielt?</h1>
+        <p class="brand-subtitle">Gib deinen Namen ein</p>
       </div>
       <form class="form-card" novalidate>
-        <label class="field-label" for="name-input">Player name</label>
+        <label class="field-label" for="name-input">Spielername</label>
         <input
           id="name-input"
           class="text-input"
           type="text"
           maxlength="${MAX_NAME_LENGTH}"
           autocomplete="off"
-          placeholder="e.g. A. Tarasiuk"
+          placeholder="z. B. A. Tarasiuk"
         />
         <p class="form-error" id="name-error"></p>
         <div class="row">
-          <button type="button" class="btn btn-ghost" data-action="back">Back</button>
-          <button type="submit" class="btn btn-primary">Play</button>
+          <button type="button" class="btn btn-ghost" data-action="back">Zurück</button>
+          <button type="submit" class="btn btn-primary">Spielen</button>
         </div>
       </form>
     `
@@ -42,7 +42,7 @@ export class NameEntry implements IScreen {
       e.preventDefault()
       const name = input.value.trim()
       if (name.length === 0) {
-        error.textContent = 'Please enter a name to continue.'
+        error.textContent = 'Bitte gib einen Namen ein, um fortzufahren.'
         input.focus()
         return
       }

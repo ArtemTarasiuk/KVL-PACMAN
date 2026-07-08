@@ -16,7 +16,7 @@ export class WebPlatform implements PlatformProvider {
   readonly kind = 'web' as const
 
   async getAppInfo(): Promise<PlatformAppInfo> {
-    return { name: 'KVL Arcade', version: __APP_VERSION__, platform: 'web' }
+    return { name: 'KVL Group Arcade', version: __APP_VERSION__, platform: 'web' }
   }
 
   async getDeviceId(): Promise<string> {

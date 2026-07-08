@@ -1,8 +1,8 @@
 {
   "name": "kvl-arcade",
   "version": "0.1.0",
-  "description": "KVL Arcade — Internal Company Challenge. A cross-platform maze-chase arcade prototype (Electron + Vite + TypeScript).",
-  "author": "KVL Projektmanagement Berlin GmbH",
+  "description": "KVL Group Arcade — Interne Unternehmens-Challenge. A cross-platform maze-chase arcade prototype (Electron + Vite + TypeScript).",
+  "author": "KVL Group",
   "license": "UNLICENSED",
   "private": true,
   "main": "./out/main/main.js",

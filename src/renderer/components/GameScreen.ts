@@ -14,39 +14,39 @@ export class GameScreen implements IScreen {
   private platform: PlatformProvider | null = null
 
   mount(root: HTMLElement, ctx: AppContext): void {
-    const playerName = ctx.getPlayerName() || 'Player'
+    const playerName = ctx.getPlayerName() || 'Spieler'
     this.platform = ctx.platform
 
     const el = document.createElement('div')
     el.className = 'screen game-screen'
     el.innerHTML = `
       <header class="game-hud">
-        <div class="hud-item">Player <span class="hud-value" id="hud-name"></span></div>
+        <div class="hud-item">Spieler <span class="hud-value" id="hud-name"></span></div>
         <div class="hud-item hud-score-item">
-          Score <span class="hud-value" id="hud-score">0</span>
+          Punkte <span class="hud-value" id="hud-score">0</span>
           <span class="hud-delta hidden" id="hud-score-delta"></span>
         </div>
         <div class="hud-item">Level <span class="hud-value" id="hud-level">1</span></div>
         <div class="hud-item hud-lives-item">
-          Lives <span class="hud-value" id="hud-lives">3</span>
+          Leben <span class="hud-value" id="hud-lives">3</span>
           <span class="hud-lives-dots" id="hud-lives-dots" aria-hidden="true"></span>
         </div>
         <div class="hud-power" id="hud-power" aria-live="polite">
-          <span class="hud-power-label">Power Mode</span>
+          <span class="hud-power-label">Power-Modus</span>
           <span class="hud-power-meter"><span id="hud-power-fill"></span></span>
-          <span class="hud-power-time" id="hud-power-time">Standby</span>
+          <span class="hud-power-time" id="hud-power-time">Bereit</span>
         </div>
-        <span class="hud-hint">ESC to pause</span>
+        <span class="hud-hint">ESC zum Pausieren</span>
       </header>
       <div class="canvas-wrap">
         <canvas id="game-canvas"></canvas>
 
         <div class="game-overlay hidden" id="pause-overlay">
           <div class="overlay-panel">
-            <h2>Paused</h2>
-            <button class="btn btn-primary" data-action="resume">Resume</button>
-            <button class="btn" data-action="restart-level">Restart Level</button>
-            <button class="btn btn-ghost" data-action="quit">Quit to Menu</button>
+            <h2>Pausiert</h2>
+            <button class="btn btn-primary" data-action="resume">Fortsetzen</button>
+            <button class="btn" data-action="restart-level">Level neu starten</button>
+            <button class="btn btn-ghost" data-action="quit">Zurück zum Menü</button>
           </div>
         </div>
 
@@ -54,18 +54,18 @@ export class GameScreen implements IScreen {
           <div class="overlay-panel overlay-panel--gameover">
             <h2>Game Over</h2>
             <p class="overlay-score" id="final-score">0</p>
-            <p class="overlay-status" id="submission-status">Submitting score…</p>
-            <section class="leaderboard-preview hidden" id="gameover-preview" aria-label="Leaderboard preview">
-              <h3>Leaderboard Preview</h3>
+            <p class="overlay-status" id="submission-status">Punkte werden übermittelt…</p>
+            <section class="leaderboard-preview hidden" id="gameover-preview" aria-label="Bestenlisten-Vorschau">
+              <h3>Bestenlisten-Vorschau</h3>
               <div class="preview-list" id="gameover-preview-list"></div>
             </section>
-            <button class="btn btn-primary" data-action="play-again">Play Again</button>
-            <button class="btn" data-action="leaderboard">Leaderboard</button>
-            <button class="btn btn-ghost" data-action="menu">Main Menu</button>
+            <button class="btn btn-primary" data-action="play-again">Nochmal spielen</button>
+            <button class="btn" data-action="leaderboard">Bestenliste</button>
+            <button class="btn btn-ghost" data-action="menu">Hauptmenü</button>
           </div>
         </div>
       </div>
-      <p class="game-hint">Move with Arrow keys or WASD · Power orbs turn issues into points</p>
+      <p class="game-hint">Steuerung mit Pfeiltasten oder WASD · Power-Orbs verwandeln Probleme in Punkte</p>
     `
 
     const canvas = queryRequired<HTMLCanvasElement>(el, '#game-canvas')
@@ -108,7 +108,7 @@ export class GameScreen implements IScreen {
         if (phase === 'game-over') {
           const run = ++this.submitRun
           finalScore.textContent = String(this.lastScore)
-          submissionStatus.textContent = 'Submitting score…'
+          submissionStatus.textContent = 'Punkte werden übermittelt…'
           submissionStatus.className = 'overlay-status'
           gameOverPreview.classList.add('hidden')
           gameOverPreviewList.replaceChildren()
@@ -220,7 +220,7 @@ export class GameScreen implements IScreen {
   ): void {
     const pct = total > 0 ? Math.max(0, Math.min(1, remaining / total)) : 0
     powerFill.style.width = `${Math.round(pct * 100)}%`
-    powerTime.textContent = active ? `${remaining.toFixed(1)}s` : 'Standby'
+    powerTime.textContent = active ? `${remaining.toFixed(1)}s` : 'Bereit'
     powerHud.classList.toggle('hud-power--active', active)
     powerHud.classList.toggle('hud-power--ending', active && remaining < 2)
   }
@@ -255,14 +255,15 @@ export class GameScreen implements IScreen {
 
       const queuedOffline = !result.online || pending > 0
       status.textContent = queuedOffline
-        ? 'Queued offline. It will sync when the leaderboard is reachable.'
-        : 'Submitted online.'
+        ? 'Offline gespeichert. Wird synchronisiert, sobald die Bestenliste erreichbar ist.'
+        : 'Online übermittelt.'
       status.classList.toggle('overlay-status--offline', queuedOffline)
 
       this.renderLeaderboardPreview(preview, previewList, result.entries, deviceId, playerName)
     } catch {
       if (run !== this.submitRun) return
-      status.textContent = 'Queued offline. It will sync when the leaderboard is reachable.'
+      status.textContent =
+        'Offline gespeichert. Wird synchronisiert, sobald die Bestenliste erreichbar ist.'
       status.classList.add('overlay-status--offline')
     }
   }

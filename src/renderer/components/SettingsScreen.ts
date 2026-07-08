@@ -10,23 +10,23 @@ export class SettingsScreen implements IScreen {
     el.className = 'screen settings-screen'
     el.innerHTML = `
       <div class="brand">
-        <h1 class="brand-title brand-title--sm">Settings</h1>
-        <p class="brand-subtitle">Audio &amp; Display</p>
+        <h1 class="brand-title brand-title--sm">Einstellungen</h1>
+        <p class="brand-subtitle">Audio &amp; Anzeige</p>
       </div>
       <div class="form-card settings-panel">
         <div class="setting-line">
-          <label class="field-label" for="volume">Master Volume</label>
+          <label class="field-label" for="volume">Gesamtlautstärke</label>
           <input id="volume" class="range-input" type="range" min="0" max="100" step="1" />
         </div>
         <label class="toggle-row setting-line">
           <input id="mute" type="checkbox" />
-          <span>Mute all sound</span>
+          <span>Alle Töne stummschalten</span>
         </label>
         <label class="toggle-row setting-line">
           <input id="fullscreen" type="checkbox" />
-          <span>Fullscreen</span>
+          <span>Vollbild</span>
         </label>
-        <button class="btn btn-ghost" data-action="back">Back to Menu</button>
+        <button class="btn btn-ghost" data-action="back">Zurück zum Menü</button>
         <p class="settings-version" id="app-version">&nbsp;</p>
       </div>
     `

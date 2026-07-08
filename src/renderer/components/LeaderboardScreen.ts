@@ -15,23 +15,23 @@ export class LeaderboardScreen implements IScreen {
     el.className = 'screen leaderboard-screen'
     el.innerHTML = `
       <div class="brand">
-        <h1 class="brand-title brand-title--sm">Leaderboard</h1>
-        <p class="brand-subtitle">Top 10 Company Runs</p>
+        <h1 class="brand-title brand-title--sm">Bestenliste</h1>
+        <p class="brand-subtitle">Top 10 der Unternehmens-Runs</p>
       </div>
-      <section class="board-shell" aria-label="Leaderboard">
+      <section class="board-shell" aria-label="Bestenliste">
         <div class="board-toolbar">
-          <span class="state-pill" id="board-state">Connecting</span>
-          <span class="board-caption">Live where available · cache when offline</span>
+          <span class="state-pill" id="board-state">Verbinden</span>
+          <span class="board-caption">Live wenn verfügbar · Cache wenn offline</span>
         </div>
         <div class="board" id="board">
           <div class="board-row board-head">
-            <span>#</span><span>Player</span><span>Level</span><span>Score</span>
+            <span>#</span><span>Spieler</span><span>Level</span><span>Punkte</span>
           </div>
-          <div class="board-row board-row--message"><span>Loading…</span></div>
+          <div class="board-row board-row--message"><span>Wird geladen…</span></div>
         </div>
       </section>
-      <p class="board-note" id="board-status">Connecting to the online leaderboard…</p>
-      <button class="btn btn-ghost" data-action="back">Back to Menu</button>
+      <p class="board-note" id="board-status">Verbindung zur Online-Bestenliste…</p>
+      <button class="btn btn-ghost" data-action="back">Zurück zum Menü</button>
     `
 
     el.querySelector('[data-action="back"]')?.addEventListener('click', () => ctx.navigate('menu'))
@@ -66,7 +66,9 @@ export class LeaderboardScreen implements IScreen {
     if (result.entries.length === 0) {
       board.appendChild(
         this.textRow(
-          result.online ? 'No scores yet — be the first!' : 'Offline — no cached scores yet.'
+          result.online
+            ? 'Noch keine Punkte — sei der Erste!'
+            : 'Offline — noch keine gespeicherten Punkte.'
         )
       )
     } else {
@@ -77,10 +79,10 @@ export class LeaderboardScreen implements IScreen {
     }
 
     status.textContent = result.online
-      ? 'Live scores from the online leaderboard.'
-      : 'Offline — showing the last known scores.'
+      ? 'Live-Punkte aus der Online-Bestenliste.'
+      : 'Offline — zeigt die zuletzt bekannten Punkte.'
     status.classList.toggle('board-note--offline', !result.online)
-    state.textContent = result.online ? 'Online' : 'Offline cache'
+    state.textContent = result.online ? 'Online' : 'Offline-Cache'
     state.classList.toggle('state-pill--offline', !result.online)
   }
 
