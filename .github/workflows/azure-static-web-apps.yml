@@ -1,0 +1,38 @@
+name: Deploy web (Azure Static Web Apps)
+
+# Root-hosted (base "/") static deployment to Azure Static Web Apps.
+# Create the SWA resource in the Azure portal, copy its deployment token into a
+# repository secret named AZURE_STATIC_WEB_APPS_API_TOKEN, then this runs on push.
+# (Azure can also auto-generate a very similar workflow when you link the repo.)
+
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    name: Build and Deploy
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build web (root base)
+        run: npm run build:web
+        env:
+          WEB_BASE: /
+      - name: Deploy
+        uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ secrets.AZURE_STATIC_WEB_APPS_API_TOKEN }}
+          action: upload
+          # We build ourselves above; point Azure at the finished output.
+          app_location: dist-web
+          skip_app_build: true
+          output_location: ''

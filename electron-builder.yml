@@ -1,0 +1,46 @@
+# electron-builder configuration for KVL Arcade.
+# Packages the compiled output from electron-vite (./out) into installers.
+appId: com.kvl.arcade
+productName: KVL Arcade
+copyright: Copyright © 2026 KVL Projektmanagement Berlin GmbH
+
+directories:
+  # Icons (build/icon.png → auto-converted to .ico / .icns) live here.
+  buildResources: build
+  output: release/${version}
+
+# Only ship the compiled bundle plus package.json (no source / dev deps).
+files:
+  - out/**/*
+  - package.json
+
+# ---- Windows: NSIS, per-machine, x64 (Intune-ready, runs as SYSTEM) --------
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  # Hyphenated (no spaces) so silent install/uninstall commands are simple.
+  artifactName: KVL-Arcade-${version}-Setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: KVL Arcade
+  # Clean uninstall (also removes this user's app data) for reliable re-deploys.
+  deleteAppDataOnUninstall: true
+  # Never auto-launch after a silent/managed install.
+  runAfterFinish: false
+
+# ---- macOS: DMG ------------------------------------------------------------
+mac:
+  target:
+    - dmg
+  category: public.app-category.games
+  artifactName: KVL-Arcade-${version}.${ext}
+
+dmg:
+  artifactName: KVL-Arcade-${version}.${ext}
